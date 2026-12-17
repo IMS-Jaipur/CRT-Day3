@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRT Day 3 · Ratios, Averages &amp; Basic DI · IMS Jaipur</title>
+<style>
+:root{--navy:#0B1F3A;--teal:#00A3AD;--amber:#F5A623;--ink:#14243A;--muted:#5B6B7B;--tint:#EEF4F7;--line:#D5E0E7;--ok:#13875B;--okbg:#E3F5EC;--bad:#C2413A;--badbg:#FBE9E7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:#F7FAFB;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 20px 0}
+.wrap{max-width:860px;margin:0 auto}
+.kicker{color:var(--amber);font-weight:700;letter-spacing:.14em;font-size:13px}
+h1{margin:6px 0 4px;font-size:30px}
+.sub{color:#B8C7D6;font-size:15px;margin:0 0 20px}
+.who{color:#C9D6DF;font-size:14px;margin:-8px 0 16px}
+.who a{color:var(--amber);cursor:pointer;text-decoration:underline}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;border:0;background:rgba(255,255,255,.08);color:#C9D6DF;padding:14px 10px;font-size:16px;font-weight:700;border-radius:10px 10px 0 0;cursor:pointer}
+.tab small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.tab.on{background:#F7FAFB;color:var(--navy)}
+main{padding:20px}
+.hide{display:none!important}
+/* registration */
+.reg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:4px 0 30px}
+.reg h2{margin:0 0 4px;color:var(--navy);font-size:22px}
+.reg p.lead{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.f label i{color:var(--bad);font-style:normal}
+.f input,.f select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--teal)}
+.f.err input,.f.err select{border-color:var(--bad)}
+.f .msg{font-size:12.5px;color:var(--bad);min-height:16px;margin-top:3px}
+.go{margin-top:18px;width:100%;border:0;background:var(--teal);color:#fff;font-size:17px;font-weight:700;padding:14px;border-radius:10px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+/* exercise */
+.bar{position:sticky;top:0;z-index:5;background:#F7FAFB;padding:12px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.score{font-size:15px}
+.score b{font-size:22px;color:var(--navy)}
+.prog{flex:1;min-width:120px;height:8px;background:var(--tint);border-radius:5px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--muted);font-family:inherit}
+.btn.send{background:var(--amber);border-color:var(--amber);color:var(--navy);font-weight:700}
+.sent{font-size:13px;color:var(--ok);font-weight:700}
+.intro{background:var(--tint);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;margin-bottom:14px}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.n{color:var(--teal);font-weight:800;font-size:17px;min-width:30px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--tint);border-radius:20px;padding:2px 9px;margin-left:auto;white-space:nowrap}
+.qt{font-size:16.5px;margin:0 0 12px 40px;white-space:pre-line}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:40px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.qt,.opts,.sol{margin-left:0}}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;font-size:15.5px;cursor:pointer;color:var(--ink);font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt span{font-weight:700;color:var(--muted);margin-right:6px}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--navy);background:#E6ECF3;font-weight:600}
+.timer{font-size:22px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.code{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
+.code input{width:180px;text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:20px;padding:10px;border:1.5px solid var(--line);border-radius:9px}
+.code .go{width:auto;margin:0;padding:10px 22px}
+.cmsg{color:var(--bad);font-size:13.5px;min-height:18px}
+.pending{background:#FFF7E6;border:1px solid #F5D48A;color:#7A5200;border-radius:12px;padding:16px 20px;margin-bottom:16px;font-size:15px}
+.finish{display:block;margin:18px auto 0;max-width:420px}
+.start{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}
+.start h2{margin:0 0 6px;color:var(--navy)}
+.start ul{text-align:left;display:inline-block;color:var(--muted);font-size:15px;margin:10px 0 18px}
+.result{background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+.result b{color:var(--amber);font-size:26px}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.sol{display:none;margin:12px 0 0 40px;padding:10px 14px;border-radius:9px;background:#FDF6E8;font-size:14.5px}
+.sol b{color:#9A6408}
+.q.done .sol{display:block}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.end{text-align:center;color:var(--muted);margin:26px 0 8px;letter-spacing:.3em}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 30px}
+.panel{display:none}.panel.on{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">IMS JAIPUR · CRT PROGRAMME · DAY 3</div>
+  <h1>Ratios, Averages &amp; Basic DI</h1>
+  <p class="sub">Ratio &amp; Proportion · Partnership · Averages · Mixtures &amp; Alligation · Venn Diagrams · Basic DI</p>
+  <p class="who hide" id="who"></p>
+  <div class="tabs hide" id="tabs">
+    <button class="tab on" data-p="ce">Exit Test<small>10 questions</small></button>
+    <button class="tab" data-p="pe">Practice Exercise<small>30 questions · homework</small></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <form class="reg" id="reg" novalidate>
+    <h2>Register to start</h2>
+    <p class="lead">Fill in your details once. The Class Exercise and Practice Exercise open right after.</p>
+    <div class="grid">
+      <div class="f"><label for="name">Full name <i>*</i></label><input id="name" autocomplete="name" required><div class="msg"></div></div>
+      <div class="f"><label for="roll">Roll / Enrollment no.</label><input id="roll"><div class="msg"></div></div>
+      <div class="f"><label for="course">Course <i>*</i></label>
+        <select id="course" required><option value="">Select</option><option>B.Tech</option><option>BCA</option><option>MCA</option><option>MBA</option><option>Other</option></select><div class="msg"></div></div>
+      <div class="f"><label for="branch">Branch / Specialisation <i>*</i></label><input id="branch" placeholder="e.g. CSE, ECE, ME" required><div class="msg"></div></div>
+      <div class="f"><label for="year">Year <i>*</i></label>
+        <select id="year" required><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><div class="msg"></div></div>
+      <div class="f"><label for="phone">WhatsApp number <i>*</i></label><input id="phone" type="tel" inputmode="numeric" placeholder="10-digit WhatsApp number" required><div class="msg"></div></div>
+      <div class="f" style="grid-column:1/-1"><label for="email">Email ID <i>*</i></label><input id="email" type="email" autocomplete="email" required><div class="msg"></div></div>
+    </div>
+    <button class="go" type="submit">Start the exercises</button>
+    <div class="note">Fill in correct details. Class material will be sent on WhatsApp and email.</div>
+  </form>
+  <section class="panel" id="ce"></section>
+  <section class="panel" id="pe"></section>
+</main>
+<footer>IMS Jaipur · CRT Programme · Day 3</footer>
+<script>
+/* ===== SETTINGS ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwTmAlcxA7f7uamn5fHoozPTROICO1t7Xb2CM1G6vY40tFInvonCu9dWhTw3ThZF3_2/exec";          // paste your Apps Script web-app URL (ends in /exec)
+const DAY = "Day 3";
+const COLLEGE = "SKIT";
+const CODE_HASH = "393f0dca753e68d3d6f0abb2f8dd78c00c0cf622d22b7eec5e85c5c230fcb82c";  // SHA-256 of the Practice Exercise code; the server checks the code again
+/* ==================== */
+const DATA = {"ce": [{"topic": "Ratio & Proportion", "q": "If A : B = 3 : 4 and B : C = 6 : 5, then A : B : C = ?", "opts": ["3 : 4 : 5", "18 : 24 : 25", "9 : 12 : 10", "9 : 12 : 15"]}, {"topic": "Ratio & Proportion", "q": "₹2,700 is divided among A, B and C in the ratio 2 : 3 : 4. How much does C get?", "opts": ["₹1,200", "₹900", "₹600", "₹1,350"]}, {"topic": "Partnership", "q": "A invests ₹12,000 for 12 months and B invests ₹18,000 for 6 months. Out of a profit of ₹14,000, A gets:", "opts": ["₹6,000", "₹8,000", "₹5,600", "₹8,400"]}, {"topic": "Averages", "q": "The average of 5 numbers is 24. When one number is removed, the average of the rest is 22. The removed number is:", "opts": ["24", "28", "30", "32"]}, {"topic": "Averages", "q": "The average age of 20 students is 15 years. When the teacher's age is included, the average becomes 16. The teacher's age is:", "opts": ["31 years", "35 years", "36 years", "16 years"]}, {"topic": "Mixtures & Alligation", "q": "In what ratio must rice at ₹30/kg be mixed with rice at ₹50/kg to get a mixture worth ₹42/kg?", "opts": ["2 : 3", "3 : 2", "3 : 4", "1 : 2"]}, {"topic": "Mixtures & Alligation", "q": "A 30 L mixture has milk and water in the ratio 7 : 3. How much water must be added to make the ratio 7 : 5?", "opts": ["4 L", "6 L", "5 L", "9 L"]}, {"topic": "Venn Diagrams", "q": "Of 50 students, 30 study Hindi, 25 study English and 10 study both. How many study neither?", "opts": ["15", "0", "10", "5"]}, {"topic": "Venn Diagrams", "q": "Which Venn diagram describes: Stationery, Pens, Pencils?", "opts": ["Three overlapping circles", "Two separate circles inside a bigger circle", "Three nested circles", "Three separate circles"]}, {"topic": "Basic DI", "q": "A company's sales (in ₹ lakh) over four years were 120, 150, 180 and 240. By what percent did sales grow from the 2nd year to the 4th year?", "opts": ["90%", "50%", "60%", "100%"]}], "pe": [{"topic": "Ratio & Proportion", "q": "₹7,200 is divided among A, B and C in the ratio 3 : 4 : 5. What is A's share?", "opts": ["₹2,400", "₹1,600", "₹1,800", "₹3,000"], "ans": 2, "sol": "Total parts = 12. A's share = 7,200 × 3/12 = ₹1,800."}, {"topic": "Ratio & Proportion", "q": "If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C = ?", "opts": ["2 : 3 : 5", "8 : 12 : 10", "4 : 6 : 15", "8 : 12 : 15"], "ans": 3, "sol": "Make B equal: A : B = 8 : 12 and B : C = 12 : 15, so A : B : C = 8 : 12 : 15."}, {"topic": "Ratio & Proportion", "q": "Find the fourth proportional to 4, 20 and 3.", "opts": ["12", "15", "16", "60"], "ans": 1, "sol": "4 : 20 = 3 : x, so 4x = 60 and x = 15."}, {"topic": "Ratio & Proportion", "q": "Find the mean proportional between 9 and 16.", "opts": ["12.5", "12", "25", "144"], "ans": 1, "sol": "Mean proportional = √(9 × 16) = √144 = 12."}, {"topic": "Ratio & Proportion", "q": "Two numbers are in the ratio 5 : 3. If their difference is 24, the larger number is:", "opts": ["60", "36", "40", "72"], "ans": 0, "sol": "Difference = 2 parts = 24, so 1 part = 12. Larger = 5 × 12 = 60."}, {"topic": "Partnership", "q": "A and B invest ₹40,000 and ₹50,000 for a year. Out of a profit of ₹9,000, A's share is:", "opts": ["₹4,000", "₹5,000", "₹4,500", "₹3,600"], "ans": 0, "sol": "Ratio = 4 : 5. A's share = 9,000 × 4/9 = ₹4,000."}, {"topic": "Partnership", "q": "A starts a business with ₹30,000. After 6 months B joins with ₹40,000. In what ratio should the year's profit be shared?", "opts": ["3 : 4", "4 : 3", "3 : 2", "2 : 3"], "ans": 2, "sol": "A: 30,000 × 12 = 3,60,000. B: 40,000 × 6 = 2,40,000. Ratio = 3 : 2."}, {"topic": "Partnership", "q": "A, B and C invest in the ratio 3 : 4 : 2 for 2, 3 and 2 months respectively. Their profits are in the ratio:", "opts": ["3 : 4 : 2", "3 : 6 : 2", "6 : 12 : 3", "2 : 3 : 2"], "ans": 1, "sol": "Capital × time: 3 × 2 = 6, 4 × 3 = 12, 2 × 2 = 4. Ratio 6 : 12 : 4 = 3 : 6 : 2."}, {"topic": "Partnership", "q": "A, B and C share a profit of ₹16,000 in the ratio 5 : 3 : 2. B's share is:", "opts": ["₹3,200", "₹8,000", "₹5,000", "₹4,800"], "ans": 3, "sol": "B = 16,000 × 3/10 = ₹4,800."}, {"topic": "Partnership", "q": "A invests ₹18,000 for the whole year. B invests ₹24,000 for some months. If profits are shared equally, for how many months did B invest?", "opts": ["6", "8", "9", "10"], "ans": 2, "sol": "18,000 × 12 = 24,000 × m, so m = 9 months."}, {"topic": "Averages", "q": "The average of 12, 18, 25, 31 and 44 is:", "opts": ["25", "26", "27", "28"], "ans": 1, "sol": "Sum = 130, so the average = 130/5 = 26."}, {"topic": "Averages", "q": "The average of the first 20 natural numbers is:", "opts": ["10.5", "10", "11", "21"], "ans": 0, "sol": "Average of 1 to n = (n + 1)/2 = 21/2 = 10.5."}, {"topic": "Averages", "q": "The average of 40 students is 41 kg. When the teacher's weight is added, the average rises to 42 kg. The teacher weighs:", "opts": ["81 kg", "84 kg", "82 kg", "42 kg"], "ans": 2, "sol": "New total = 41 × 42 = 1,722. Old total = 40 × 41 = 1,640. Teacher = 82 kg."}, {"topic": "Averages", "q": "The average of 5 numbers is 20. If one number is removed, the average becomes 18. The removed number is:", "opts": ["20", "22", "30", "28"], "ans": 3, "sol": "100 − 4 × 18 = 100 − 72 = 28."}, {"topic": "Averages", "q": "Class A has 30 students averaging 20 marks; class B has 20 students averaging 30 marks. The combined average is:", "opts": ["25", "24", "26", "22"], "ans": 1, "sol": "(600 + 600)/50 = 24."}, {"topic": "Mixtures & Alligation", "q": "In what ratio must rice at ₹40/kg be mixed with rice at ₹60/kg to get a mixture worth ₹55/kg?", "opts": ["3 : 1", "2 : 3", "1 : 2", "1 : 3"], "ans": 3, "sol": "Alligation: cheaper : dearer = (60 − 55) : (55 − 40) = 5 : 15 = 1 : 3."}, {"topic": "Mixtures & Alligation", "q": "How much water must be added to 30 L of milk costing ₹10/L so that the mixture costs ₹8/L?", "opts": ["7.5 L", "6 L", "8 L", "5 L"], "ans": 0, "sol": "Water : milk = (10 − 8) : (8 − 0) = 2 : 8 = 1 : 4. Water = 30/4 = 7.5 L."}, {"topic": "Mixtures & Alligation", "q": "A vessel has 80 L of milk. 16 L is taken out and replaced with water. This is done once more. How much milk is left?", "opts": ["48 L", "64 L", "56 L", "51.2 L"], "ans": 3, "sol": "Milk left = 80 × (1 − 16/80)² = 80 × 0.64 = 51.2 L."}, {"topic": "Mixtures & Alligation", "q": "60 L of a 30% acid solution is mixed with 40 L of a 50% acid solution. The strength of the mixture is:", "opts": ["40%", "38%", "35%", "42%"], "ans": 1, "sol": "Acid = 18 + 20 = 38 L in 100 L, so 38%."}, {"topic": "Mixtures & Alligation", "q": "A trader mixes two kinds of tea, at ₹300/kg and ₹800/kg. What should the ratio be so that the mixture costs ₹600/kg?", "opts": ["3 : 2", "1 : 2", "2 : 3", "3 : 5"], "ans": 2, "sol": "Cheaper : dearer = (800 − 600) : (600 − 300) = 200 : 300 = 2 : 3."}, {"topic": "Venn Diagrams", "q": "In a class of 60, 35 like tea, 30 like coffee and 10 like both. How many like neither?", "opts": ["15", "10", "0", "5"], "ans": 3, "sol": "Like at least one = 35 + 30 − 10 = 55. Neither = 60 − 55 = 5."}, {"topic": "Venn Diagrams", "q": "Of 100 people, 65 read Hindi newspapers, 40 read English newspapers and 20 read both. How many read only Hindi?", "opts": ["65", "45", "25", "35"], "ans": 1, "sol": "Only Hindi = 65 − 20 = 45."}, {"topic": "Venn Diagrams", "q": "In a group of 50, 30 play cricket and 25 play football. Every person plays at least one. How many play both?", "opts": ["5", "10", "15", "0"], "ans": 0, "sol": "30 + 25 − both = 50, so both = 5."}, {"topic": "Venn Diagrams", "q": "In a survey, 40 like A, 35 like B and 25 like C; 15 like A and B, 10 like B and C, 12 like A and C, and 5 like all three. How many like at least one?", "opts": ["73", "63", "100", "68"], "ans": 3, "sol": "At least one = 40 + 35 + 25 − 15 − 10 − 12 + 5 = 68."}, {"topic": "Venn Diagrams", "q": "In the same survey (40 A, 35 B, 25 C; 15 A∩B, 10 B∩C, 12 A∩C, 5 all three), how many like only A?", "opts": ["13", "23", "18", "25"], "ans": 2, "sol": "Only A = 40 − 15 − 12 + 5 = 18."}, {"topic": "Basic DI", "q": "Directions: The table shows the number of units (in thousands) of three products sold by a company over five years.\nYear  |  Laptops  |  Tablets  |  Phones\n2021  |  120  |  80  |  60\n2022  |  150  |  90  |  75\n2023  |  160  |  120  |  80\n2024  |  200  |  110  |  90\n2025  |  210  |  140  |  100\n\nQ: In which year were the total sales the highest?", "opts": ["2025", "2024", "2023", "2022"], "ans": 0, "sol": "Totals: 260, 315, 360, 400, 450. Highest is 2025."}, {"topic": "Basic DI", "q": "Directions: The table shows the number of units (in thousands) of three products sold by a company over five years.\nYear  |  Laptops  |  Tablets  |  Phones\n2021  |  120  |  80  |  60\n2022  |  150  |  90  |  75\n2023  |  160  |  120  |  80\n2024  |  200  |  110  |  90\n2025  |  210  |  140  |  100\n\nQ: By what percent did laptop sales grow from 2023 to 2024?", "opts": ["20%", "25%", "40%", "30%"], "ans": 1, "sol": "(200 − 160)/160 × 100 = 25%."}, {"topic": "Basic DI", "q": "Directions: The table shows the number of units (in thousands) of three products sold by a company over five years.\nYear  |  Laptops  |  Tablets  |  Phones\n2021  |  120  |  80  |  60\n2022  |  150  |  90  |  75\n2023  |  160  |  120  |  80\n2024  |  200  |  110  |  90\n2025  |  210  |  140  |  100\n\nQ: What is the average yearly sale of tablets over the five years?", "opts": ["110 thousand", "105 thousand", "108 thousand", "112 thousand"], "ans": 2, "sol": "(80 + 90 + 120 + 110 + 140)/5 = 540/5 = 108 thousand."}, {"topic": "Basic DI", "q": "Directions: The table shows the number of units (in thousands) of three products sold by a company over five years.\nYear  |  Laptops  |  Tablets  |  Phones\n2021  |  120  |  80  |  60\n2022  |  150  |  90  |  75\n2023  |  160  |  120  |  80\n2024  |  200  |  110  |  90\n2025  |  210  |  140  |  100\n\nQ: In 2025, phones made up roughly what percent of total sales?", "opts": ["25%", "22%", "20%", "18%"], "ans": 1, "sol": "100/450 × 100 ≈ 22.2%."}, {"topic": "Basic DI", "q": "Directions: The table shows the number of units (in thousands) of three products sold by a company over five years.\nYear  |  Laptops  |  Tablets  |  Phones\n2021  |  120  |  80  |  60\n2022  |  150  |  90  |  75\n2023  |  160  |  120  |  80\n2024  |  200  |  110  |  90\n2025  |  210  |  140  |  100\n\nQ: In how many years did tablet sales exceed 100 thousand?", "opts": ["1", "3", "4", "2"], "ans": 3, "sol": "Only 2023 (120) and 2025 (140)."}]};
+const KEY = "crt_" + DAY.replace(/\s/g, "").toLowerCase() + "_v2";   // separate saved data for each day
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let state = load();
+state.ans = state.ans || { ce: {}, pe: {} };
+state.exam = state.exam || {};
+state.outbox = state.outbox || [];
+
+/* ---------- sending: saved on the phone first, retried with random gaps ---------- */
+let flushing = false;
+function queue(payload) {
+  payload = Object.assign({ day: DAY, college: COLLEGE, sid: state.student.sid }, payload);
+  state.outbox = state.outbox.filter(x => !(payload.type === "exit" && x.payload.type === "exit"));
+  state.outbox.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), payload, tries: 0 });
+  save(); flush();
+}
+const SEND_LIMIT = 45000;   // give up on a stuck connection after 45 seconds and try again
+function post(payload) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), SEND_LIMIT);
+  return fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload), signal: c.signal }).then(r => r.json()).finally(() => clearTimeout(t));
+}
+let retryId = null;
+async function flush() {
+  if (flushing || !SCRIPT_URL || !state.outbox.length) return;
+  flushing = true; clearTimeout(retryId); retryId = null;
+  const tried = new Set(); let wait = 0;
+  for (;;) {   // exit test first; one stuck item never holds back the others
+    const left = state.outbox.filter(x => !tried.has(x.id));
+    const item = left.find(x => x.payload.type === "exit") || left[0];
+    if (!item) break;
+    tried.add(item.id);
+    try {
+      const res = await post(item.payload);
+      if (res && res.ok) { done(item, res); continue; }
+      if (res && !res.retry && !/too many/i.test(res.error || "")) { failed(item, res.error || "Not accepted"); continue; }
+      throw new Error("busy");
+    } catch (e) {
+      item.tries++; save(); showSending();
+      const w = Math.min(30, 4 * item.tries) * 1000 * (0.5 + Math.random());
+      wait = wait ? Math.min(wait, w) : w;
+    }
+  }
+  flushing = false;
+  if (state.outbox.length) retryId = setTimeout(flush, wait || 3000);
+}
+function done(item, res) {
+  state.outbox = state.outbox.filter(x => x.id !== item.id);
+  if (item.payload.type === "exit") { state.exam.result = res; state.exam.error = ""; }
+  if (item.payload.type === "score") state.sent_pe = 1;
+  save(); refresh();
+}
+function failed(item, msg) {
+  state.outbox = state.outbox.filter(x => x.id !== item.id);
+  if (item.payload.type === "score" && /code/i.test(msg)) { state.peCode = ""; state.peError = msg; }
+  if (item.payload.type === "exit") {
+    if (/not set up/i.test(msg)) state.exam = { error: msg };   // back to the start screen so they can try again
+    else state.exam.error = msg;
+  }
+  save(); refresh();
+}
+function sendNote() {
+  const it = state.outbox.find(x => x.payload.type === "exit");
+  return it && it.tries ? `<div style="margin-top:8px">The server is busy. Tried ${it.tries} time${it.tries > 1 ? "s" : ""}; trying again by itself.</div>` : "";
+}
+function showSending() { const n = document.getElementById("snote"); if (n) n.innerHTML = sendNote(); }
+window.addEventListener("online", flush);
+setInterval(() => { if (!retryId) flush(); }, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
+
+/* ---------- registration ---------- */
+const reg = document.getElementById("reg");
+const val = id => document.getElementById(id).value.trim();
+function setErr(id, msg) {
+  const f = document.getElementById(id).closest(".f");
+  f.classList.toggle("err", !!msg); f.querySelector(".msg").textContent = msg || "";
+  return !msg;
+}
+document.getElementById("phone").addEventListener("input", e => e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10));
+reg.addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true;
+  ok = setErr("name", val("name").length < 2 ? "Enter your full name" : "") && ok;
+  ok = setErr("course", val("course") ? "" : "Select your course") && ok;
+  ok = setErr("branch", val("branch") ? "" : "Enter your branch") && ok;
+  ok = setErr("year", val("year") ? "" : "Select your year") && ok;
+  ok = setErr("phone", /^[6-9]\d{9}$/.test(val("phone")) ? "" : "Enter a valid 10-digit mobile number") && ok;
+  ok = setErr("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")) ? "" : "Enter a valid email ID") && ok;
+  if (!ok) return;
+  state.student = { sid: Math.random().toString(36).slice(2, 10), name: val("name"), roll: val("roll"), course: val("course"),
+    branch: val("branch"), year: val("year"), phone: val("phone"), email: val("email") };
+  save();
+  queue(Object.assign({ type: "register" }, state.student));
+  start();
+});
+function who() { const s = state.student; return { name: s.name, phone: s.phone, email: s.email }; }
+
+/* ---------- page ---------- */
+function start() {
+  reg.classList.add("hide");
+  document.getElementById("tabs").classList.remove("hide");
+  const w = document.getElementById("who");
+  w.classList.remove("hide"); w.innerHTML = "";
+  w.append("Signed in as " + state.student.name + " · ");
+  const a = document.createElement("a"); a.textContent = "Not you?"; a.onclick = signOut; w.append(a);
+  buildExam(); buildPractice();
+  document.getElementById("ce").classList.add("on");
+  flush();
+}
+function signOut() {
+  if (state.outbox.length && !confirm("Some answers have not reached the server yet. Signing out will lose them. Continue?")) return;
+  if (!confirm("Sign out and clear this device?")) return;
+  state = { ans: { ce: {}, pe: {} }, exam: {}, outbox: [] }; save(); location.reload();
+}
+function refresh() { if (state.student) { buildExam(); if (!state.peCode) buildPractice(); else updatePracticeBar(); } }
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+/* ---------- exit test ---------- */
+let timerId = null;
+function order() {   // each student sees the questions in a different order
+  let seed = [...state.student.sid].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const idx = DATA.ce.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { seed = (seed * 1103515245 + 12345) >>> 0; const j = seed % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+async function sha(s) {
+  if (!(window.crypto && crypto.subtle)) return null;
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function buildExam() {
+  const box = document.getElementById("ce");
+  clearInterval(timerId);
+  const ex = state.exam, n = DATA.ce.length;
+  if (!ex.start) {
+    box.innerHTML = `<div class="start"><h2>Exit Test</h2><div>${n} questions</div>
+      <ul><li>Answer on your own. You can change an answer until you submit.</li><li>Tap Submit when you are done.</li>
+      <li>Your score and the solutions appear after you submit.</li></ul><br>
+      <button class="go" style="max-width:320px">Start the test</button><div class="cmsg">${esc(ex.error || "")}</div></div>`;
+    box.querySelector(".go").onclick = () => { state.exam = { start: Date.now() }; state.ans.ce = {}; save(); buildExam(); };
+    return;
+  }
+  const res = ex.result, ord = order();
+  let top = "";
+  if (res) {
+    const note = res.status === "Repeat" ? " (repeat attempt: your first attempt is the one that counts)" : res.status === "Late" ? " (submitted after the test closed)" : "";
+    top = `<div class="result">Your score: <b>${res.score}</b> / ${res.total} &nbsp;·&nbsp; ${res.attempted} attempted${note}<div class="sent" style="color:#9EE6C4;margin-top:4px">Score recorded ✓</div>${res.key ? "" : `<div style="margin-top:10px;font-size:15px">Solutions open after the test closes${res.opensAt ? " (" + esc(res.opensAt) + ")" : ""}.</div><button class="btn solbtn" style="margin-top:8px">Show solutions</button><div class="smsg" style="font-size:14px;margin-top:6px;color:#FFD9A0"></div>`}</div>`;
+  } else if (ex.done) {
+    top = ex.error ? `<div class="pending">Your answers were not accepted: ${esc(ex.error)}</div>`
+      : `<div class="pending"><b>Answers saved on this phone.</b> Sending them to your faculty… Keep this page open; your score and solutions will appear here. ${SCRIPT_URL ? "" : "(No server link set on this page.)"}<div id="snote">${sendNote()}</div></div>`;
+  } else {
+    top = `<div class="bar"><div class="score"><span class="att">0</span> / ${n} answered</div><div class="prog"><i></i></div><button class="btn send">Submit test</button></div>`;
+  }
+  box.innerHTML = top;
+  const sb = box.querySelector(".solbtn");
+  if (sb) sb.onclick = async () => {
+    const m = box.querySelector(".smsg"); sb.disabled = true; m.textContent = "Checking…";
+    try {
+      const r = await post({ type: "solutions", day: DAY, college: COLLEGE, sid: state.student.sid });
+      if (r.ok) { Object.assign(state.exam.result, { key: r.key, solutions: r.solutions }); save(); buildExam(); return; }
+      m.textContent = r.error || "Not open yet.";
+    } catch (e) { m.textContent = "No connection. Try again in a moment."; }
+    sb.disabled = false;
+  };
+  ord.forEach((qi, pos) => {
+    const q = DATA.ce[qi], d = document.createElement("div");
+    d.className = "q" + (res ? " done" : "");
+    d.innerHTML = `<div class="qh"><span class="n">${pos + 1}.</span><span class="chip">${q.topic}</span></div>
+      <p class="qt"></p><div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span>(${"abcd"[k]})</span></button>`).join("")}</div>
+      <div class="sol"><span class="verdict"></span> <b>Solution:</b> <span class="st"></span></div>`;
+    d.querySelector(".qt").textContent = q.q;
+    const bs = d.querySelectorAll(".opt");
+    bs.forEach((b, k) => b.append(q.opts[k]));
+    const mine = state.ans.ce[qi];
+    if (res && res.key) {
+      const right = "abcd".indexOf(res.key[qi]);
+      bs.forEach(b => b.disabled = true);
+      if (right >= 0) bs[right].classList.add("right");
+      const v = d.querySelector(".verdict");
+      if (mine === right) { v.textContent = "Correct."; v.className = "verdict ok"; }
+      else { if (mine !== undefined) bs[mine].classList.add("wrong"); v.textContent = (mine === undefined ? "Not attempted. " : "Not quite. ") + "Answer: (" + res.key[qi] + ")."; v.className = "verdict no"; }
+      d.querySelector(".st").textContent = res.solutions[qi] || "";
+    } else if (res || ex.done) {
+      bs.forEach(b => b.disabled = true);
+      if (mine !== undefined) bs[mine].classList.add("sel");
+    } else {
+      if (mine !== undefined) bs[mine].classList.add("sel");
+      bs.forEach((b, k) => b.onclick = () => {
+        if (state.exam.done) return;
+        bs.forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        state.ans.ce[qi] = k; save(); examProgress();
+      });
+    }
+    box.appendChild(d);
+  });
+  if (!ex.done) {
+    box.insertAdjacentHTML("beforeend", '<button class="go finish">I’m done — submit now</button>');
+    const ask = () => {
+      const c = Object.keys(state.ans.ce).length;
+      if (confirm(c < n ? `You have answered ${c} of ${n}. Submit the test now?` : "Submit the test now?")) finishExam(false);
+    };
+    box.querySelector(".send").onclick = ask; box.querySelector(".finish").onclick = ask;
+    examProgress();
+  }
+  box.insertAdjacentHTML("beforeend", '<div class="end">× × ×</div>');
+}
+function examProgress() {
+  const box = document.getElementById("ce"), c = Object.keys(state.ans.ce).length;
+  box.querySelector(".att").textContent = c;
+  box.querySelector(".prog i").style.width = (100 * c / DATA.ce.length) + "%";
+}
+function finishExam(timeUp) {
+  if (state.exam.done) return;
+  clearInterval(timerId);
+  state.exam.done = true; state.exam.error = "";
+  state.exam.secs = Math.floor((Date.now() - state.exam.start) / 1000);
+  const answers = DATA.ce.map((q, i) => i in state.ans.ce ? "abcd"[state.ans.ce[i]] : "-").join("");
+  save(); buildExam(); window.scrollTo(0, 0);
+  const payload = Object.assign({ type: "exit", answers, seconds: state.exam.secs }, who());
+  // when time runs out the whole class submits together, so phones spread their sends over ~40 seconds
+  if (timeUp) setTimeout(() => queue(payload), Math.random() * 40000); else queue(payload);
+}
+
+/* ---------- practice exercise (self-checked homework) ---------- */
+function buildPractice() {
+  const id = "pe", box = document.getElementById(id), qs = DATA.pe;
+  if (!state.peCode) {   // practice opens only with the code given in class
+    box.innerHTML = `<div class="start"><h2>Practice Exercise</h2><div>${qs.length} questions \u00b7 homework</div>
+      <ul><li>Enter the code your faculty gives at the end of the class.</li><li>Each answer locks when you tap it, and the solution opens.</li></ul>
+      <div class="code"><input id="pcode" maxlength="12" placeholder="CODE" autocomplete="off"><button class="go">Open</button></div><div class="cmsg">${esc(state.peError || "")}</div></div>`;
+    const go = async () => {
+      const code = box.querySelector("#pcode").value.trim().toUpperCase();
+      if (!code) return;
+      const h = await sha(code);
+      if (h && h !== CODE_HASH) { box.querySelector(".cmsg").textContent = "That code is not right. Check with your faculty."; return; }
+      state.peCode = code; state.peError = ""; save(); buildPractice();
+    };
+    box.querySelector(".go").onclick = go;
+    box.querySelector("#pcode").onkeydown = e => { if (e.key === "Enter") go(); };
+    return;
+  }
+  box.innerHTML = `<div class="bar"><div class="score">Score <b class="sc">0</b> / ${qs.length} &nbsp;·&nbsp; <span class="att">0</span> attempted</div><div class="prog"><i></i></div><span class="sent"></span><button class="btn send">Submit score</button><button class="btn reset">Reset</button></div><div class="intro">Homework. Work in your notebook, then tap your answer. Your choice locks and the solution opens. Tap “Submit score” when you finish.</div>`;
+  qs.forEach((q, i) => {
+    const d = document.createElement("div");
+    d.className = "q";
+    d.innerHTML = `<div class="qh"><span class="n">${i + 1}.</span><span class="chip">${q.topic}</span></div>
+      <p class="qt"></p><div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}"><span>(${"abcd"[k]})</span></button>`).join("")}</div>
+      <div class="sol"><span class="verdict"></span> <b>Solution:</b> <span class="st"></span></div>`;
+    d.querySelector(".qt").textContent = q.q;
+    d.querySelectorAll(".opt").forEach((b, k) => b.append(q.opts[k]));
+    d.querySelector(".st").textContent = q.sol;
+    d.querySelectorAll(".opt").forEach(b => b.onclick = () => pAnswer(i, +b.dataset.k, true));
+    box.appendChild(d);
+  });
+  box.insertAdjacentHTML("beforeend", '<div class="end">× × ×</div>');
+  box.querySelector(".reset").onclick = () => { if (confirm("Clear all your answers in this exercise?")) { state.ans.pe = {}; delete state.sent_pe; save(); buildPractice(); } };
+  box.querySelector(".send").onclick = () => submitPractice(false);
+  Object.keys(state.ans.pe).forEach(i => pAnswer(+i, state.ans.pe[i], false));
+  updatePracticeBar();
+}
+function pTally() { const a = state.ans.pe, qs = DATA.pe, k = Object.keys(a); return { done: k.length, ok: k.filter(i => a[i] === qs[i].ans).length, total: qs.length }; }
+function pAnswer(i, k, fresh) {
+  const d = document.querySelectorAll("#pe .q")[i], q = DATA.pe[i];
+  if (!d || d.classList.contains("done")) return;
+  d.classList.add("done");
+  const bs = d.querySelectorAll(".opt");
+  bs.forEach(b => b.disabled = true); bs[q.ans].classList.add("right");
+  const v = d.querySelector(".verdict");
+  if (k === q.ans) { v.textContent = "Correct."; v.className = "verdict ok"; }
+  else { bs[k].classList.add("wrong"); v.textContent = "Not quite. Answer: (" + "abcd"[q.ans] + ")."; v.className = "verdict no"; }
+  if (fresh) { state.ans.pe[i] = k; delete state.sent_pe; save(); }
+  updatePracticeBar();
+  if (fresh && pTally().done === DATA.pe.length) submitPractice(true);
+}
+function updatePracticeBar() {
+  const box = document.getElementById("pe"); if (!box.querySelector(".sc")) return;
+  const t = pTally();
+  box.querySelector(".sc").textContent = t.ok; box.querySelector(".att").textContent = t.done;
+  box.querySelector(".prog i").style.width = (100 * t.done / t.total) + "%";
+  const pending = state.outbox.some(x => x.payload.type === "score");
+  box.querySelector(".sent").textContent = state.sent_pe ? "Score sent ✓" : pending ? "Sending…" : "";
+  const sb = box.querySelector(".send"); sb.disabled = !!state.sent_pe || pending;
+  sb.textContent = state.sent_pe ? "Submitted ✓" : pending ? "Sending…" : "Submit score"; sb.style.opacity = sb.disabled ? ".55" : "";
+}
+function submitPractice(auto) {
+  if (state.sent_pe || state.outbox.some(x => x.payload.type === "score")) return;   // already sent or on its way
+  const t = pTally();
+  if (!auto && t.done < t.total && !confirm(`You have answered ${t.done} of ${t.total}. Submit this score now?`)) return;
+  const answers = DATA.pe.map((q, i) => i in state.ans.pe ? "abcd"[state.ans.pe[i]] : "-").join("");
+  state.outbox = state.outbox.filter(x => x.payload.type !== "score");
+  queue(Object.assign({ type: "score", code: state.peCode, exercise: "Practice Exercise", score: t.ok, attempted: t.done, total: t.total, answers }, who()));
+  updatePracticeBar();
+}
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab,.panel").forEach(e => e.classList.remove("on"));
+  t.classList.add("on"); document.getElementById(t.dataset.p).classList.add("on");
+  window.scrollTo(0, 0);
+});
+if (state.student) start();
+</script>
+</body>
+</html>
